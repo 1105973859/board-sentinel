@@ -1,0 +1,16 @@
+# 输出产物
+reports/
+*.html
+!docs/**/*.html
+
+# 本地缓存与临时
+*.log
+*.tmp
+__pycache__/
+node_modules/
+.env
+
+# 编辑器/系统
+.vscode/
+Thumbs.db
+.DS_Store
