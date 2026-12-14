@@ -2,12 +2,21 @@
 
 > 依据：prodocs.lceda.cn CLI 文档、cli-for-ai.md、本机 4.1.128 实测。与安装版输出冲突时，以 `lceda-pro --help` 实测为准。
 
-## 已实测确认（2026-12-13）
+## 已实测确认（2026-12-13/14，headless 彩色丝印示例工程）
 
 - `doctor` → connected:true，bridgeVersion 4.1.128.eafc08c8，versionMatch:true
 - `open --path <eprj2> --headless true` → 会话创建成功；`session close --destroy` 干净回收
 - 桥接按 Windows 用户隔离：CLI 必须与编辑器同用户运行
 - PowerShell 无法直接捕获本程序 stdout，需 `Start-Process -RedirectStandardOutput`
+- **PCB 链路全通**：`dmt_Pcb.getAllPcbsInfo` → `openDocument` → `waitForDocumentReady`（ready:true）→ `pcb_Drc.check(true,false,true)` 返回结构化违规（实测检出 1 条 Clearance Error / Line to Via，嵌套 name/list/errorType 结构）——F5 审查输入可行 ✅
+- `doc api --search` 确认签名：`sch_ManufactureData.getBomFile(fileName, csv|xlsx, template, filterRules…)`、`sch_Netlist.getNetlist`、`sch_ManufactureData.getPngFile`、`dmt_Board.getBoardInfo`、`pcb_Layer` 全套
+
+## 待解问题（下次实测重点）
+
+- ⚠️ headless 下 `dmt_Schematic.getAllSchematicPagesInfo()` 返回 undefined；netlist/bom 链 invoke 超时挂起 → 疑 SCH_* 画布类接口需要可见窗口或先激活原理图编辑器（文档原话：waitForAllDocsConsistent 仅在原理图编辑器激活时可用）。下一步用可见窗口模式重测
+- `dmt_Board.getAllBoardsInfo()` 在 PCB 文档激活后仍返回空数组 → 参数形态待查（doc api --class-name DMT_Board 细看）
+- `invoke` 超时后代码仍在 render 内跑，必须 session close --destroy 兜底；探测脚本要拆小步短超时（本轮已验证此法有效）
+- 丝印关键词检索 0 命中 → 丝印层实际走 `EPCB_LayerId` 枚举（TopSilkLayer 类），待确认枚举名
 
 ## 对本项目关键的只读能力（待逐项实测）
 
