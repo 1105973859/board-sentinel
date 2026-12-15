@@ -17,14 +17,32 @@
 - 结论：SCH 链路**尚未被证伪**，需要带原理图的工程才能验证（自建测试工程计划内）
 - 可见窗口 vs headless 对本轮结论无影响（两种模式行为一致）
 
-## 待解问题（下次实测重点）
+## 12-15 晚 · M1 能力闭环完成（BS-Test-01 实测全绿）
 
-- ⏳ 需要带原理图的工程：用 `dmt_Project.createProject` + 原理图页（Source API）自建测试工程，验证 netlist / BOM / sch_Drc / PNG
-- `getPngFile` 在无激活文档时超时（30s）——待有图页的工程重测
-- `dmt_Board.getAllBoardsInfo()` 返回空数组 → 参数形态待查（doc api --class-name DMT_Board 细看）
-- `invoke` 超时后代码仍在 render 内跑，必须 session close --destroy 兜底
-- ⚠️ `Start-Process -ArgumentList` 会把含空格的单个参数拆散（--code 传长 JS 必挂）→ **一律用 --code-file**
-- 丝印关键词检索 0 命中 → 丝印层实际走 `EPCB_LayerId` 枚举，待确认枚举名
+在 GUI 新建的 BS-Test-01（自带原理图 P1 + PCB）上实测：
+
+| 能力 | 实测结果 |
+|---|---|
+| `getAllSchematicPagesInfo` | ✅ `[{name:"P1"}]` |
+| `openDocument` + `waitForDocumentReady` | ✅ tab + ready:true |
+| `sch_Netlist.getNetlist` | ✅ JSON 字符串 1098 字符（version/projectId/components/designRule） |
+| `sch_ManufactureData.getBomFile("x","csv")` | ✅ File 对象 206 字节 |
+| `getPngFile(width:1000)` | ✅ PNG 118KB（**需要先 openDocument，否则 30s 超时**） |
+| `sch_Drc.check()` | ✅ 通过返回 true（空工程） |
+| `pcb_Drc.check(true,false,true)` | ✅ 结构化违规（前轮在示例工程检出任 1 条 Clearance） |
+
+**关键坑位（已固化）**：
+- BOM CSV 是 **UTF-16LE + BOM**，解码必须先看 `FF FE` 头，否则全是 `\x00` 乱码
+- `getPngFile` 在无激活文档时挂死 30s → 先 openDocument + ready
+- `Start-Process -ArgumentList` 会拆散含空格的参数 → 长 JS 一律 `--code-file`
+- `dmt_Project.createProject` 建出的工程**不含任何文档**，且离线模式可能忽略 fileFormat 生成单文件 .eprj3 → 测试工程走 GUI 新建更省事
+- invoke 超时后代码仍在跑 → `session close --destroy` 兜底
+
+## 待解问题
+
+- `dmt_Board.getAllBoardsInfo()` 返回空数组 → 参数形态待查
+- 丝印层枚举（`EPCB_LayerId` 具体成员名）待确认
+- 元件放置（Source API 批量写）未实测 → 下一步造 T1/T2 埋错工程用
 
 ## 对本项目关键的只读能力（待逐项实测）
 
