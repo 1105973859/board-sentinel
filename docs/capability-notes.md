@@ -11,12 +11,20 @@
 - **PCB 链路全通**：`dmt_Pcb.getAllPcbsInfo` → `openDocument` → `waitForDocumentReady`（ready:true）→ `pcb_Drc.check(true,false,true)` 返回结构化违规（实测检出 1 条 Clearance Error / Line to Via，嵌套 name/list/errorType 结构）——F5 审查输入可行 ✅
 - `doc api --search` 确认签名：`sch_ManufactureData.getBomFile(fileName, csv|xlsx, template, filterRules…)`、`sch_Netlist.getNetlist`、`sch_ManufactureData.getPngFile`、`dmt_Board.getBoardInfo`、`pcb_Layer` 全套
 
+## 12-15 复查（重要更正）
+
+- **此前"SCH 接口不可用"是误判**：五个官方示例工程（3D外壳/FPC补强/彩色丝印/面板按键/双面阻抗）经逐一验证**全部为纯 PCB 演示工程，没有原理图**。`getAllSchematicPagesInfo()` 返回空数组（不是 undefined 崩溃），netlist 返回空串，BOM 返回 undefined，`sch_Drc.check` 报 doctype(0) not support —— 全是"无原理图"的正常表现
+- 结论：SCH 链路**尚未被证伪**，需要带原理图的工程才能验证（自建测试工程计划内）
+- 可见窗口 vs headless 对本轮结论无影响（两种模式行为一致）
+
 ## 待解问题（下次实测重点）
 
-- ⚠️ headless 下 `dmt_Schematic.getAllSchematicPagesInfo()` 返回 undefined；netlist/bom 链 invoke 超时挂起 → 疑 SCH_* 画布类接口需要可见窗口或先激活原理图编辑器（文档原话：waitForAllDocsConsistent 仅在原理图编辑器激活时可用）。下一步用可见窗口模式重测
-- `dmt_Board.getAllBoardsInfo()` 在 PCB 文档激活后仍返回空数组 → 参数形态待查（doc api --class-name DMT_Board 细看）
-- `invoke` 超时后代码仍在 render 内跑，必须 session close --destroy 兜底；探测脚本要拆小步短超时（本轮已验证此法有效）
-- 丝印关键词检索 0 命中 → 丝印层实际走 `EPCB_LayerId` 枚举（TopSilkLayer 类），待确认枚举名
+- ⏳ 需要带原理图的工程：用 `dmt_Project.createProject` + 原理图页（Source API）自建测试工程，验证 netlist / BOM / sch_Drc / PNG
+- `getPngFile` 在无激活文档时超时（30s）——待有图页的工程重测
+- `dmt_Board.getAllBoardsInfo()` 返回空数组 → 参数形态待查（doc api --class-name DMT_Board 细看）
+- `invoke` 超时后代码仍在 render 内跑，必须 session close --destroy 兜底
+- ⚠️ `Start-Process -ArgumentList` 会把含空格的单个参数拆散（--code 传长 JS 必挂）→ **一律用 --code-file**
+- 丝印关键词检索 0 命中 → 丝印层实际走 `EPCB_LayerId` 枚举，待确认枚举名
 
 ## 对本项目关键的只读能力（待逐项实测）
 
