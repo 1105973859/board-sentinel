@@ -18,6 +18,7 @@ from .report import render_markdown
 from .rules.bom import check_bom
 from .rules.drc import check_drc
 from .types import ReviewResult, Severity
+from .ingest import ingest_dump
 
 
 def load_json(path: Path, default):
@@ -37,9 +38,20 @@ def review(dump_dir: Path, project: str) -> ReviewResult:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="board-sentinel")
     ap.add_argument("--dump-dir", required=True, type=Path)
+    ap.add_argument("--from-dump", type=Path, default=None,
+                    help="dump.js 原始输出 JSON（先把其中的 BOM/DRC 落到 --dump-dir）")
     ap.add_argument("--project", default="")
     ap.add_argument("--out", type=Path, default=None, help="报告输出路径（默认 stdout）")
     args = ap.parse_args(argv)
+
+    if args.from_dump:
+        raw = json.loads(args.from_dump.read_text(encoding="utf-8"))
+        value = raw.get("value", raw)
+        stats = ingest_dump(value, args.dump_dir)
+        print(f"已入库: BOM {stats['bom_rows']} 行, DRC {stats['drc_items']} 项 → {args.dump_dir}")
+        if not args.project:
+            args.project = ((value.get("project") or {}).get("friendlyName")
+                            or (value.get("project") or {}).get("name") or "")
 
     if not args.dump_dir.is_dir():
         print(f"dump 目录不存在: {args.dump_dir}", file=sys.stderr)

@@ -1,0 +1,26 @@
+{
+ "project": {
+  "name": "LCSC/BS-Test-01",
+  "uuid": "288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777",
+  "friendlyName": "BS-Test-01"
+ },
+ "meta": {
+  "ts": "2026-12-16T13:00:09.446Z",
+  "version": "4.1.128",
+  "halfOffline": true
+ },
+ "pcbs": [
+  {
+   "uuid": "31fd4b8d19b189b9",
+   "name": "PCB1"
+  }
+ ],
+ "schematics": [
+  {
+   "uuid": "e67e7808d029b0e5",
+   "name": "Schematic1",
+   "pages": []
+  }
+ ],
+ "warnings": []
+}
