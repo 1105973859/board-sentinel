@@ -6,12 +6,14 @@
 ## M1 能力闭环（12-15 ~ 12-16）
 - [x] doctor / open / session 闭环（12-13）
 - [x] PCB 链路实测：openDocument → waitForDocumentReady → pcb_Drc.check 返回结构化违规（12-14）
-- [ ] SCH 链路实测：可见窗口下 pages / netlist / BOM / PNG（依赖编辑器开着）
-- [ ] 能力清单 docs/capability-notes.md 全绿
+- [x] SCH 链路实测：pages / netlist / BOM / PNG / sch_Drc 全部通过（12-15，BS-Test-01）
+- [x] 能力清单 docs/capability-notes.md 全绿（12-16 复核 getAllBoardsInfo 可用）
 
 ## M2 数据抽取层（12-16 ~ 12-18）
-- [ ] `src/extract/*.js`：工程信息 / BOM / 网表 / DRC / 焊盘几何 的 dump 脚本（在编辑器内跑，输出 JSON）
-- [ ] `src/agent/cli.py`：封装 lceda-pro 调用（超时、会话清理、JSON 解析）
+- [x] `src/extract/dump.js`：工程/原理图/图页/PCB/网表/BOM/DRC 一次导出（12-16）
+- [x] `src/agent/cli.py`：lceda-pro 子进程封装（超时、会话清理、JSON 解析）
+- [x] `src/agent/ingest.py`：BOM CSV 解析 + dump 落盘；main.py --from-dump 一步入库
+- [ ] 器件放置（Source API add）实测 → 用来自动化造 T1/T2 埋错工程
 - [ ] 对官方示例工程跑通全量 dump，fixtures 入库
 
 ## M3 审查规则引擎（12-17 ~ 12-20）
