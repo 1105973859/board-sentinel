@@ -6,7 +6,8 @@ from .types import ReviewResult, Severity
 _BADGE = {Severity.BLOCK: "🛑 阻断", Severity.WARN: "⚠️ 警告", Severity.INFO: "ℹ️ 提示"}
 
 
-def render_markdown(result: ReviewResult) -> str:
+def render_markdown(result: ReviewResult, explanations: dict[str, str] | None = None) -> str:
+    explanations = explanations or {}
     r = result
     lines: list[str] = []
     lines.append(f"# 转板风险报告 · {r.project or '未命名工程'}")
@@ -26,6 +27,8 @@ def render_markdown(result: ReviewResult) -> str:
         lines.append(f"- 规则：`{f.rule_id}`" + (f"　位置：`{f.location}`" if f.location else ""))
         if f.detail:
             lines.append(f"- 说明：{f.detail}")
+        if explanations.get(f.rule_id):
+            lines.append(f"- 解读：{explanations[f.rule_id]}")
         if f.suggestion:
             lines.append(f"- 修复：{f.suggestion}")
         lines.append("")

@@ -19,6 +19,7 @@ from .rules.bom import check_bom
 from .rules.drc import check_drc
 from .types import ReviewResult, Severity
 from .ingest import ingest_dump
+from .llm import enrich
 
 
 def load_json(path: Path, default):
@@ -42,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="dump.js 原始输出 JSON（先把其中的 BOM/DRC 落到 --dump-dir）")
     ap.add_argument("--project", default="")
     ap.add_argument("--out", type=Path, default=None, help="报告输出路径（默认 stdout）")
+    ap.add_argument("--no-llm", action="store_true", help="跳过模型解读（离线/无 key）")
     args = ap.parse_args(argv)
 
     if args.from_dump:
@@ -58,10 +60,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     result = review(args.dump_dir, args.project)
-    md = render_markdown(result)
+    explanations = {} if args.no_llm else enrich(result.findings)
+    md = render_markdown(result, explanations)
     if args.out:
         args.out.write_text(md, encoding="utf-8")
-        print(f"报告已写入 {args.out}（评分 {result.score()}，阻断 {result.count(Severity.BLOCK)}）")
+        print(f"报告已写入 {args.out}（评分 {result.score()}，阻断 {result.count(Severity.BLOCK)}，"
+              f"模型解读 {len(explanations)} 条）")
     else:
         print(md)
     return 0 if result.count(Severity.BLOCK) == 0 else 1
