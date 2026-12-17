@@ -1,0 +1,10 @@
+{
+ "required_rules": [
+  "BOM001",
+  "BOM002",
+  "BOM003"
+ ],
+ "forbidden_rules": [],
+ "expect_min_block": 3,
+ "max_score": 60
+}

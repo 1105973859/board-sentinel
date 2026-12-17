@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "version": "4.1.128",
+  "halfOffline": true
+ },
+ "project": {
+  "name": "T1-BOM-Errors",
+  "friendlyName": "T1"
+ },
+ "schematics": [
+  {
+   "uuid": "s1",
+   "name": "Schematic1",
+   "pages": [
+    {
+     "uuid": "p1",
+     "name": "P1"
+    }
+   ]
+  }
+ ],
+ "pcbs": [
+  {
+   "uuid": "pcb1",
+   "name": "PCB1"
+  }
+ ],
+ "boards": [
+  {
+   "name": "Board1"
+  }
+ ],
+ "netlist": "{}",
+ "bomCsv": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t\tR1\t0402\t\tRC0402-10K\t\t\t\n2\t1\t\t\t0402\t\tRC0402-1K\t\t\t\n3\t1\t\tR1\t0603\t\tRC0603-1K\t\t\t\n4\t1\t\tC1\t\t\tCL10B104\t\t\t\n5\t2\t\tU1\tQFN-32\t\t\t\t\t\n",
+ "schDrc": true,
+ "pcbDrc": [],
+ "warnings": []
+}

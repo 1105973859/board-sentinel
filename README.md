@@ -25,10 +25,66 @@
 - AI 模型：DeepSeek、阿里通义千问（规则解释与修复建议生成）
 - 架构：CLI 只读拉数 → 审查规则引擎 → LLM 解读/建议 → Markdown/HTML 报告
 
+## 快速开始
+
+```bash
+git clone https://github.com/1105973859/board-sentinel.git
+cd board-sentinel
+
+# 1) 单元测试（零依赖，无需 EDA）
+python3 tests/run_all.py
+
+# 2) 三个可运行测试案例（T1 BOM 埋错 / T2 丝印DRC / T3 修复后全绿）
+python3 tests/cases/run_cases.py
+
+# 3) 用真实工程数据出报告
+python3 -m agent.main --from-dump dump.json --dump-dir out/ --out report.md
+```
+
+### 接入模型（可选，用于生成人话解读）
+
+任意 OpenAI 兼容端点均可（ModelScope / DeepSeek / 通义 / 本地 Ollama）：
+
+```bash
+export BS_LLM_API_KEY=sk-xxx
+export BS_LLM_BASE_URL=https://api-inference.modelscope.cn/v1   # 默认值
+export BS_LLM_MODEL=Qwen/Qwen3.8-Flash-Next                    # 默认值
+python3 -m agent.main --dump-dir out/ --project Demo --out report.md
+```
+
+无 key 或调用失败时自动降级为模板文案，测试与离线演示不受影响。
+
+### 在真实工程上运行（Windows + 嘉立创EDA专业版客户端）
+
+```powershell
+# 1. 打开工程并拿到会话 ID
+lceda-pro open --path "C:\path\to\Project.eprj2" --headless true
+
+# 2. 导出工程数据
+lceda-pro invoke --session <sessionId> --code-file src/extract/dump.js --timeout 180000 > dump.json
+
+# 3. 生成报告
+python -m agent.main --from-dump dump.json --dump-dir out\ --out report.md
+```
+
+## 目录结构
+
+```
+src/extract/dump.js     编辑器内数据抽取（工程/网表/BOM/DRC）
+src/agent/cli.py        lceda-pro 子进程封装
+src/agent/ingest.py     dump → 规则输入
+src/agent/rules/        BOM / DRC 规则
+src/agent/llm.py        模型接入（OpenAI 兼容 + 自动降级）
+src/agent/report.py     转板风险报告（Markdown）
+tests/cases/            T1/T2/T3 可运行案例
+```
+
 ## 文档索引
 
 - [验收目标表](docs/acceptance-criteria.md)
 - [CLI 能力边界清单](docs/capability-notes.md)
+- [赛事合规核对](docs/compliance-checklist.md)
+- [开发计划](docs/plan.md)
 - [测试案例说明](tests/README.md)
 
 ## 开发记录约定

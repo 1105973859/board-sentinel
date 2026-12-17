@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "version": "4.1.128"
+ },
+ "project": {
+  "name": "T2-DRC-Silk",
+  "friendlyName": "T2"
+ },
+ "schematics": [],
+ "pcbs": [
+  {
+   "uuid": "pcb1",
+   "name": "PCB1"
+  }
+ ],
+ "boards": [],
+ "netlist": "{}",
+ "bomCsv": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t\tR1\t0402\t\tRC0402-10K\t\t\t\n2\t1\t\tC1\t0603\t\tCL10B104\t\t\t\n",
+ "schDrc": true,
+ "pcbDrc": [
+  {
+   "name": "Clearance Error",
+   "list": [
+    {
+     "name": "Line to Via",
+     "list": [
+      {
+       "errorType": "Clearance Error",
+       "designator": "U3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Silk To Solder Mask",
+   "list": [
+    {
+     "name": "Silk Line",
+     "list": [
+      {
+       "errorType": "Silk To Solder Mask"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "warnings": []
+}
