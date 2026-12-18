@@ -1,0 +1,1493 @@
+{
+ "meta": {
+  "ts": "2026-12-18T16:49:54.712Z",
+  "version": "4.1.128",
+  "halfOffline": true
+ },
+ "project": {
+  "name": "/示例工程_彩色丝印设计",
+  "uuid": "c38b02a794a1df315161d8fd3ead9d8f8b8c0f4cf2bd95fd0a92ab3f6816d4b0",
+  "friendlyName": "示例工程_彩色丝印设计"
+ },
+ "schematics": [],
+ "pcbs": [
+  {
+   "uuid": "9314ed1b52c9489692659b6ce9742202",
+   "name": "安排上了_邮票孔拼板"
+  },
+  {
+   "uuid": "b735b55f8d9f4e29973e994a156a993b",
+   "name": "安排上了_V-CUT拼板"
+  }
+ ],
+ "boards": [],
+ "warnings": [
+  "schematic page not ready; netlist/bom/drc skipped"
+ ],
+ "pcbDrc": [
+  {
+   "name": "Clearance Error",
+   "list": [
+    {
+     "name": "Line to Via",
+     "list": [
+      {
+       "visible": true,
+       "errorType": "Clearance Error",
+       "errorObjType": "Line to Via",
+       "ruleName": "Default",
+       "ruleTypeName": "Safe Spacing",
+       "obj1": {
+        "typeName": "Line",
+        "suffix": "(U1_1): e94"
+       },
+       "obj2": {
+        "typeName": "Via",
+        "suffix": "(U1_8): e67"
+       },
+       "layer": "Bottom Layer",
+       "explanation": {
+        "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+        "param": {
+         "minDistance": "0mm",
+         "shouldBe": ">= 0.152mm",
+         "obj1": "Object 1",
+         "obj2": "object 2",
+         "type": "ClearanceError"
+        },
+        "errData": {
+         "globalIndex": "err0",
+         "position": {
+          "x": 22.635799999999996,
+          "y": 97.8997
+         },
+         "name": "Default",
+         "obj1": "e94",
+         "obj1Type": "Line",
+         "obj2": "e67",
+         "obj2Type": "Via",
+         "minDistance": 0,
+         "clearance": 0.6,
+         "errorType": "Safe Spacing",
+         "isInSameComponent": false,
+         "layerIds": [
+          2
+         ],
+         "obj1Suffix": "(U1_1): e94",
+         "obj2Suffix": "(U1_8): e67"
+        }
+       },
+       "objs": [
+        "e94",
+        "e67"
+       ],
+       "globalIndex": "err0",
+       "pos": {
+        "x": 22.635799999999996,
+        "y": 97.8997
+       },
+       "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Line to Via"
+      }
+     ],
+     "count": 1,
+     "title": [
+      "Line",
+      "to",
+      "Via",
+      "(1)"
+     ],
+     "visible": true
+    },
+    {
+     "name": "Hole to Line",
+     "list": [
+      {
+       "visible": true,
+       "errorType": "Clearance Error",
+       "errorObjType": "Hole to Line",
+       "ruleName": "Default",
+       "ruleTypeName": "Safe Spacing",
+       "obj1": {
+        "typeName": "Line",
+        "suffix": "(U1_1): e94"
+       },
+       "obj2": {
+        "typeName": "Hole",
+        "suffix": "(U1_8): e67"
+       },
+       "layer": "Bottom Layer",
+       "explanation": {
+        "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+        "param": {
+         "minDistance": "0mm",
+         "shouldBe": ">= 0.152mm",
+         "obj1": "Object 1",
+         "obj2": "object 2",
+         "type": "ClearanceError"
+        },
+        "errData": {
+         "globalIndex": "err1",
+         "position": {
+          "x": 22.635799999999996,
+          "y": 97.8997
+         },
+         "name": "Default",
+         "obj1": "e94",
+         "obj1Type": "Line",
+         "obj2": "e67",
+         "obj2Type": "Hole",
+         "minDistance": 0,
+         "clearance": 0.6,
+         "errorType": "Safe Spacing",
+         "isInSameComponent": false,
+         "layerIds": [
+          2,
+          12
+         ],
+         "obj1Suffix": "(U1_1): e94",
+         "obj2Suffix": "(U1_8): e67"
+        }
+       },
+       "objs": [
+        "e94",
+        "e67"
+       ],
+       "globalIndex": "err1",
+       "pos": {
+        "x": 22.635799999999996,
+        "y": 97.8997
+       },
+       "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Line"
+      }
+     ],
+     "count": 1,
+     "title": [
+      "Hole",
+      "to",
+      "Line",
+      "(1)"
+     ],
+     "visible": true
+    }
+   ],
+   "visible": true,
+   "count": 2,
+   "title": [
+    "Clearance Error",
+    "(2)"
+   ]
+  }
+ ],
+ "geometry": {
+  "pads": [
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "1",
+    "x": 814.6,
+    "y": 850.7,
+    "rotation": 180,
+    "pad": [
+     "RECT",
+     26,
+     20,
+     0
+    ],
+    "net": "U1_2",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie128ie2"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "2",
+    "x": 766.6,
+    "y": 850.7,
+    "rotation": 180,
+    "pad": [
+     "RECT",
+     26,
+     20,
+     0
+    ],
+    "net": "U1_6",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie128ie12"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "9",
+    "x": 790,
+    "y": 920,
+    "rotation": 90,
+    "pad": [
+     "RECT",
+     11.8,
+     11.8,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie3"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "1",
+    "x": 815.6,
+    "y": 939.7,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "U1_1",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie12"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "2",
+    "x": 815.6,
+    "y": 920,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "U1_2",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie13"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "3",
+    "x": 815.6,
+    "y": 900.3,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie14"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "4",
+    "x": 790,
+    "y": 896.4,
+    "rotation": 90,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie15"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "5",
+    "x": 764.4,
+    "y": 900.3,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie16"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "6",
+    "x": 764.4,
+    "y": 920,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "U1_6",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie17"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "7",
+    "x": 764.4,
+    "y": 939.7,
+    "rotation": -180,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "U1_6",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie18"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 2,
+    "padNumber": "8",
+    "x": 790,
+    "y": 943.6,
+    "rotation": 90,
+    "pad": [
+     "RECT",
+     19.7,
+     11.8,
+     0
+    ],
+    "net": "U1_8",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "ie135ie19"
+   }
+  ],
+  "lines": [
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_8",
+    "layer": 2,
+    "startX": 789.968,
+    "startY": 1151.289,
+    "endX": 789.968,
+    "endY": 955.689,
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e69"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_8",
+    "layer": 2,
+    "startX": 694.61,
+    "startY": 1267.866,
+    "endX": 694.61,
+    "endY": 1246.647,
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e70"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_1",
+    "layer": 2,
+    "startX": 883.8620000000001,
+    "startY": 1304.213,
+    "endX": 883.8620000000001,
+    "endY": 1013.983,
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e71"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_2",
+    "layer": 2,
+    "startX": 815.5899999999999,
+    "startY": 920.01,
+    "endX": 831.2469999999998,
+    "endY": 920.01,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e72"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_2",
+    "layer": 2,
+    "startX": 850.568,
+    "startY": 900.689,
+    "endX": 850.568,
+    "endY": 860.689,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e76"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_2",
+    "layer": 2,
+    "startX": 840.568,
+    "startY": 850.689,
+    "endX": 814.568,
+    "endY": 850.689,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e77"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_6",
+    "layer": 2,
+    "startX": 730.568,
+    "startY": 900.689,
+    "endX": 730.568,
+    "endY": 860.689,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e78"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_6",
+    "layer": 2,
+    "startX": 740.568,
+    "startY": 850.689,
+    "endX": 766.568,
+    "endY": 850.689,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e79"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_8",
+    "layer": 1,
+    "startX": 694.61,
+    "startY": 1267.866,
+    "endX": 694.61,
+    "endY": 1316.9990000000003,
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e80"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_6",
+    "layer": 2,
+    "startX": 764.368,
+    "startY": 920,
+    "endX": 749.8789999999999,
+    "endY": 920,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e81"
+   },
+   {
+    "async": true,
+    "primitiveType": "Line",
+    "net": "U1_6",
+    "layer": 2,
+    "startX": 764.368,
+    "startY": 939.6889999999999,
+    "endX": 764.368,
+    "endY": 920,
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e82"
+   }
+  ],
+  "strings": [
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1820,
+    "y": 1920,
+    "text": "1、在顶部菜单 - 设置 - PCB - 常规，开启使用嘉立创彩色丝印工艺",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e0"
+   },
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1825,
+    "y": 1680,
+    "text": "2、在放置菜单 - 图片，选择需要放置的彩色图片",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e2"
+   },
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1825,
+    "y": -170,
+    "text": "1.如果你的彩色丝印板子需要嘉立创SMT的服务，请确保在“拼板”功能中设置工艺边(类型：V割，数量：1x1，创建工艺边：是，\n拼板后长宽均大于7mm)或手动添加了工艺边，否则如果你选择SMT服务后，彩色取丝印将不会打印。\n2.彩色丝印暂不支持拼板超过1x1，拼板功能不会将彩色丝印的内容进行复制，您导出彩色丝印的Gerber只会在母板中有数据，\n其他拼板的文件不会有彩色丝印的文件。\n3.更多彩色丝印设计与生产相关说明请查看：彩色丝印绘制说明",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e4"
+   },
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1825,
+    "y": 1415,
+    "text": "3、你也可以点击一个封装，在属性面板设置这个封装的彩色丝印颜色",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e6"
+   },
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1795,
+    "y": 675,
+    "text": "制造相关",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e8"
+   },
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 13,
+    "x": 1830,
+    "y": 1140,
+    "text": "4、在生成Gerber时将带上彩色图片文件，在嘉立创进行下单",
+    "fontFamily": "微软雅黑",
+    "fontSize": 120,
+    "lineWidth": 7.9921,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "e10"
+   }
+  ],
+  "polylines": [
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      883.862,
+      1013.983,
+      "ARC",
+      -90,
+      815.568,
+      945.689
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e84"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_6",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      730.568,
+      860.689,
+      "ARC",
+      90,
+      740.572,
+      850.685
+     ]
+    },
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e85"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_6",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      749.879,
+      920,
+      "ARC",
+      90,
+      730.568,
+      900.689
+     ]
+    },
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e87"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_2",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      850.568,
+      860.689,
+      "ARC",
+      -90,
+      840.564,
+      850.685
+     ]
+    },
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e89"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_2",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      831.247,
+      920.01,
+      "ARC",
+      -90,
+      850.568,
+      900.689
+     ]
+    },
+    "lineWidth": 10,
+    "primitiveLock": false,
+    "primitiveId": "e90"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      883.862,
+      1304.213,
+      "ARC",
+      77.1479,
+      857.528,
+      1337.232
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e91"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      735.568,
+      1205.689,
+      "ARC",
+      -90,
+      790,
+      1151.257
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e92"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      694.61,
+      1246.647,
+      "ARC",
+      90,
+      735.568,
+      1205.689
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e93"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1336.594,
+      978.997,
+      "ARC",
+      180,
+      226.358,
+      978.997
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e94"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      857.527,
+      1337.232,
+      "ARC",
+      101.9787,
+      415.313,
+      979.028
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e95"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      257.855,
+      978.999,
+      "ARC",
+      180,
+      1336.595,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e96"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1242.107,
+      978.999,
+      "ARC",
+      180,
+      320.847,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e97"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1179.115,
+      978.999,
+      "ARC",
+      180,
+      383.839,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e98"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1305.099,
+      978.999,
+      "ARC",
+      180,
+      257.855,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e99"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      320.847,
+      978.999,
+      "ARC",
+      180,
+      1273.603,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e100"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      383.839,
+      978.999,
+      "ARC",
+      180,
+      1210.611,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e101"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      415.335,
+      978.999,
+      "ARC",
+      180,
+      1179.115,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e102"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      352.343,
+      978.996,
+      "ARC",
+      180,
+      1242.107,
+      978.997
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e103"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1210.611,
+      978.999,
+      "ARC",
+      180,
+      352.343,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e104"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      1273.603,
+      978.999,
+      "ARC",
+      180,
+      289.351,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e105"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_1",
+    "layer": 2,
+    "polygon": {
+     "polygon": [
+      289.351,
+      978.995,
+      "ARC",
+      180,
+      1305.099,
+      978.997
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e106"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      383.839,
+      978.999,
+      "ARC",
+      180,
+      1179.115,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e107"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      320.847,
+      978.999,
+      "ARC",
+      180,
+      1242.107,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e108"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      289.351,
+      978.999,
+      "ARC",
+      180,
+      1273.603,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e109"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1210.611,
+      978.999,
+      "ARC",
+      180,
+      383.839,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e110"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1273.603,
+      978.999,
+      "ARC",
+      180,
+      320.847,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e111"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1305.099,
+      978.999,
+      "ARC",
+      180,
+      289.351,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e112"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      720.945,
+      1350.018,
+      "ARC",
+      77.1492,
+      694.61,
+      1316.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e113"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1179.115,
+      979,
+      "ARC",
+      102,
+      720.945,
+      1350.018
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e114"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1242.107,
+      979,
+      "ARC",
+      180,
+      352.343,
+      979.002
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e115"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      1336.595,
+      979,
+      "ARC",
+      180,
+      257.855,
+      979.002
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e116"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      257.855,
+      978.999,
+      "ARC",
+      180,
+      1305.099,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e117"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      352.343,
+      978.999,
+      "ARC",
+      180,
+      1210.611,
+      978.999
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e118"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": "U1_8",
+    "layer": 1,
+    "polygon": {
+     "polygon": [
+      226.359,
+      978.998,
+      "ARC",
+      180,
+      1336.595,
+      978.998
+     ]
+    },
+    "lineWidth": 20,
+    "primitiveLock": false,
+    "primitiveId": "e119"
+   },
+   {
+    "async": true,
+    "primitiveType": "Polyline",
+    "net": null,
+    "layer": 11,
+    "polygon": {
+     "polygon": [
+      "CIRCLE",
+      785,
+      975,
+      826.77
+     ]
+    },
+    "lineWidth": 5,
+    "primitiveLock": false,
+    "primitiveId": "e83"
+   }
+  ],
+  "vias": [
+   {
+    "async": true,
+    "primitiveType": "Via",
+    "net": "U1_8",
+    "x": 226.35899999999998,
+    "y": 978.998,
+    "holeDiameter": 12,
+    "diameter": 24,
+    "viaType": 0,
+    "designRuleBlindViaName": "",
+    "solderMaskExpansion": {
+     "topSolderMask": -1000,
+     "bottomSolderMask": -1000
+    },
+    "primitiveLock": false,
+    "primitiveId": "e67"
+   },
+   {
+    "async": true,
+    "primitiveType": "Via",
+    "net": "U1_8",
+    "x": 694.61,
+    "y": 1267.866,
+    "holeDiameter": 12,
+    "diameter": 24,
+    "viaType": 0,
+    "designRuleBlindViaName": "",
+    "solderMaskExpansion": {
+     "topSolderMask": -1000,
+     "bottomSolderMask": -1000
+    },
+    "primitiveLock": false,
+    "primitiveId": "e68"
+   }
+  ]
+ }
+}

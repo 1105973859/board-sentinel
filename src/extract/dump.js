@@ -73,6 +73,19 @@ if (out.pcbs.length) {
   }, null);
 }
 
+// 几何段：焊盘 / 丝印（线+文本）/ 板框多段线（原样导出，归一化在 ingest 侧做）
+const CAP = 800;
+const grab = async (path, method) => {
+  const arr = await guard(path + "." + method, () => eda[path][method](), null);
+  return Array.isArray(arr) ? arr.slice(0, CAP) : arr;
+};
+out.geometry = {};
+out.geometry.pads = await grab("pcb_PrimitivePad", "getAll");
+out.geometry.lines = await grab("pcb_PrimitiveLine", "getAll");
+out.geometry.strings = await grab("pcb_PrimitiveString", "getAll");
+out.geometry.polylines = await grab("pcb_PrimitivePolyline", "getAll");
+out.geometry.vias = await grab("pcb_PrimitiveVia", "getAll");
+
 out.boards = await guard("boards", () => eda.dmt_Board.getAllBoardsInfo(), []);
 
 return out;

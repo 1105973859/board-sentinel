@@ -82,6 +82,7 @@ def test_report_end_to_end():
     (tmp_path / "drc.json").write_text(json.dumps([
         {"name": "Clearance Error", "list": [{"name": "Via to Line", "list": [{"errorType": "Clearance Error"}]}]},
     ]), encoding="utf-8")
+    (tmp_path / "meta.json").write_text(json.dumps({"schematics": [{"name": "S1"}]}), encoding="utf-8")
     out = tmp_path / "report.md"
     proc = subprocess.run(
         [sys.executable, "-m", "agent.main", "--dump-dir", str(tmp_path),

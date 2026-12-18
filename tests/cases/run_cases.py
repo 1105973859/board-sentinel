@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 from agent.ingest import ingest_dump       # noqa: E402
 from agent.rules.bom import check_bom      # noqa: E402
 from agent.rules.drc import check_drc      # noqa: E402
+from agent.rules.geometry import check_geometry  # noqa: E402
 from agent.types import ReviewResult, Severity  # noqa: E402
 
 
@@ -26,8 +27,15 @@ def run_case(case_dir: Path) -> tuple[bool, str]:
         tmpd = Path(tmp)
         ingest_dump(dump, tmpd)
         result = ReviewResult(project=dump.get("project", {}).get("friendlyName", case_dir.name))
-        result.findings += check_bom(json.loads((tmpd / "bom.json").read_text(encoding="utf-8")))
+        meta = json.loads((tmpd / "meta.json").read_text(encoding="utf-8"))
+        if meta.get("schematics"):
+            result.findings += check_bom(json.loads((tmpd / "bom.json").read_text(encoding="utf-8")))
         result.findings += check_drc(json.loads((tmpd / "drc.json").read_text(encoding="utf-8")))
+        pads = json.loads((tmpd / "pads.json").read_text(encoding="utf-8")) if (tmpd / "pads.json").exists() else None
+        silks = json.loads((tmpd / "silks.json").read_text(encoding="utf-8")) if (tmpd / "silks.json").exists() else None
+        outline = json.loads((tmpd / "outline.json").read_text(encoding="utf-8")) if (tmpd / "outline.json").exists() else None
+        if pads is not None or silks is not None:
+            result.findings += check_geometry(pads or [], silks or [], outline)
 
     rules = [f.rule_id for f in result.findings]
     problems: list[str] = []

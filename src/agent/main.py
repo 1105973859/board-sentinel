@@ -32,7 +32,10 @@ def load_json(path: Path, default):
 
 def review(dump_dir: Path, project: str) -> ReviewResult:
     result = ReviewResult(project=project)
-    result.findings += check_bom(load_json(dump_dir / "bom.json", []))
+    meta = load_json(dump_dir / "meta.json", {})
+    has_schematic = bool(meta.get("schematics"))
+    if has_schematic:
+        result.findings += check_bom(load_json(dump_dir / "bom.json", []))
     result.findings += check_drc(load_json(dump_dir / "drc.json", []))
     pads = load_json(dump_dir / "pads.json", None)
     silks = load_json(dump_dir / "silks.json", None)
