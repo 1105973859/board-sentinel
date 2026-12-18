@@ -17,6 +17,7 @@ from pathlib import Path
 from .report import render_markdown
 from .rules.bom import check_bom
 from .rules.drc import check_drc
+from .rules.geometry import check_geometry
 from .types import ReviewResult, Severity
 from .ingest import ingest_dump
 from .llm import enrich
@@ -33,6 +34,11 @@ def review(dump_dir: Path, project: str) -> ReviewResult:
     result = ReviewResult(project=project)
     result.findings += check_bom(load_json(dump_dir / "bom.json", []))
     result.findings += check_drc(load_json(dump_dir / "drc.json", []))
+    pads = load_json(dump_dir / "pads.json", None)
+    silks = load_json(dump_dir / "silks.json", None)
+    outline = load_json(dump_dir / "outline.json", None)
+    if pads is not None or silks is not None:
+        result.findings += check_geometry(pads or [], silks or [], outline)
     return result
 
 

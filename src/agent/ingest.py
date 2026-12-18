@@ -35,6 +35,11 @@ def ingest_dump(dump_value: dict[str, Any], out_dir: Path) -> dict[str, int]:
     (out_dir / "netlist.json").write_text(dump_value.get("netlist") or "", encoding="utf-8")
     drc = dump_value.get("pcbDrc") or []
     (out_dir / "drc.json").write_text(json.dumps(drc, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 几何段（dump.js 扩展后可用；缺失则规则自动跳过）
+    for key in ("pads", "silks", "outline"):
+        if dump_value.get(key) is not None:
+            (out_dir / f"{key}.json").write_text(
+                json.dumps(dump_value[key], ensure_ascii=False, indent=1), encoding="utf-8")
     (out_dir / "meta.json").write_text(json.dumps({
         "project": dump_value.get("project"),
         "meta": dump_value.get("meta"),
