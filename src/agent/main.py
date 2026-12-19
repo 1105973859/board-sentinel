@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from .report import render_markdown
+from .report import render_html
 from .rules.bom import check_bom
 from .rules.drc import check_drc
 from .rules.geometry import check_geometry
@@ -70,13 +71,15 @@ def main(argv: list[str] | None = None) -> int:
 
     result = review(args.dump_dir, args.project)
     explanations = {} if args.no_llm else enrich(result.findings)
-    md = render_markdown(result, explanations)
     if args.out:
-        args.out.write_text(md, encoding="utf-8")
+        if args.out.suffix.lower() == ".html":
+            args.out.write_text(render_html(result, explanations), encoding="utf-8")
+        else:
+            args.out.write_text(render_markdown(result, explanations), encoding="utf-8")
         print(f"报告已写入 {args.out}（评分 {result.score()}，阻断 {result.count(Severity.BLOCK)}，"
               f"模型解读 {len(explanations)} 条）")
     else:
-        print(md)
+        print(render_markdown(result, explanations))
     return 0 if result.count(Severity.BLOCK) == 0 else 1
 
 

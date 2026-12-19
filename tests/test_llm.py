@@ -57,7 +57,14 @@ def test_enrich_falls_back_on_error():
 
 
 def test_enrich_falls_back_without_config():
-    out = llm.enrich([_f()], cfg=llm.LlmConfig("", "", "") if False else None, transport=None)
+    import os
+    saved = {k: os.environ.pop(k, None) for k in ("BS_LLM_API_KEY", "MODELSCOPE_API_KEY")}
+    try:
+        out = llm.enrich([_f()], cfg=None, transport=None)
+    finally:
+        for k, v in saved.items():
+            if v:
+                os.environ[k] = v
     assert "BOM002" in out
 
 

@@ -92,3 +92,23 @@ def test_report_end_to_end():
     assert proc.returncode == 1, proc.stderr  # 有阻断 → 非零退出
     text = out.read_text(encoding="utf-8")
     assert "T-Example" in text and "BOM002" in text and "DRC001" in text
+
+
+def test_html_report_render():
+    import tempfile as _tf
+    tmp_path = Path(_tf.mkdtemp())
+    (tmp_path / "bom.json").write_text(json.dumps([
+        {"designator": "R1", "footprint": "0402", "manufacturer_part": "1k"},
+        {"designator": "R1", "footprint": "0402", "manufacturer_part": "2k"},
+    ]), encoding="utf-8")
+    (tmp_path / "drc.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "meta.json").write_text(json.dumps({"schematics": [{"name": "S1"}]}), encoding="utf-8")
+    out = tmp_path / "report.html"
+    proc = subprocess.run(
+        [sys.executable, "-m", "agent.main", "--dump-dir", str(tmp_path),
+         "--project", "HTML测试", "--no-llm", "--out", str(out)],
+        cwd=ROOT / "src", capture_output=True, text=True,
+    )
+    assert proc.returncode == 1, proc.stderr
+    text = out.read_text(encoding="utf-8")
+    assert "<!DOCTYPE html>" in text and "BOM002" in text and "不建议转板" in text
