@@ -1,0 +1,523 @@
+{
+ "meta": {
+  "ts": "2026-12-20T17:35:29.353Z",
+  "version": "4.1.128",
+  "halfOffline": true
+ },
+ "project": {
+  "name": "LCSC/BS-Test-01",
+  "uuid": "288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777",
+  "friendlyName": "BS-Test-01"
+ },
+ "schematics": [
+  {
+   "uuid": "e67e7808d029b0e5",
+   "name": "Schematic1",
+   "pages": [
+    {
+     "uuid": "600c9299ded78125",
+     "name": "P1"
+    }
+   ]
+  }
+ ],
+ "pcbs": [
+  {
+   "uuid": "31fd4b8d19b189b9",
+   "name": "PCB1"
+  }
+ ],
+ "boards": [
+  {
+   "pcb": {
+    "itemType": "PCB",
+    "uuid": "31fd4b8d19b189b9",
+    "name": "PCB1",
+    "parentProjectUuid": "288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777",
+    "parentBoardName": "Board1"
+   },
+   "uuid": "8c7b82d60631dec0",
+   "name": "Board1",
+   "zIndex": 1,
+   "schematic": {
+    "itemType": "Schematic",
+    "uuid": "e67e7808d029b0e5",
+    "page": [
+     {
+      "itemType": "Schematic Page",
+      "uuid": "600c9299ded78125",
+      "name": "P1",
+      "parentSchematicUuid": "e67e7808d029b0e5",
+      "showTitleBlock": true,
+      "titleBlockData": {}
+     }
+    ],
+    "parentProjectUuid": "288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777",
+    "parentBoardName": "Board1",
+    "name": "Schematic1"
+   },
+   "parentProjectUuid": "288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777",
+   "itemType": "Board"
+  }
+ ],
+ "warnings": [],
+ "netlist": "{\n    \"version\": \"2.0.0\",\n    \"projectId\": \"288964d367c5059bbeb8835dd8d323abe2fa3affc1ca0c323d8a4c6065c36777\",\n    \"components\": {\n        \"gge1\": {\n            \"props\": {\n                \"Unique ID\": \"gge1\",\n                \"Add into BOM\": \"yes\",\n                \"Convert to PCB\": \"yes\",\n                \"Designator\": \"R1\",\n                \"Device\": \"1bf2556739e5a40f\",\n                \"Footprint\": \"e1027ce608f43f6e\",\n                \"PCB Layer\": \"Default\",\n                \"Symbol\": \"def5c73509ce1ab2\",\n                \"Supplier Footprint\": \"0603\",\n                \"3D Model\": \"fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87\",\n                \"3D Model Title\": \"R0603\",\n                \"3D Model Transform\": \"31.8897,63.7794,0,90,0,0,0,0,0\",\n                \"Value\": \"10K\",\n                \"Name\": \"={Value}\",\n                \"Description\": \"\",\n                \"Sim Model\": \"\",\n                \"Sim Model Title\": \"\",\n                \"Sim Model Path\": \"\",\n                \"NGSpice Model\": \"\",\n                \"NGSpice Model Title\": \"\",\n                \"NGspice Model Path\": \"\",\n                \"Reuse Block\": \"\",\n                \"Group ID\": \"\",\n                \"Channel ID\": \"$1I2\",\n                \"DeviceName\": \"Res_0603\",\n                \"FootprintName\": \"R0603\"\n            },\n            \"altLibs\": {\n                \"devices\": [],\n                \"footprints\": []\n            },\n            \"pinInfoMap\": {\n                \"1\": {\n                    \"name\": \"1\",\n                    \"number\": \"1\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"1\"\n                    }\n                },\n                \"2\": {\n                    \"name\": \"2\",\n                    \"number\": \"2\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"2\"\n                    }\n                }\n            }\n        },\n        \"gge2\": {\n            \"props\": {\n                \"Unique ID\": \"gge2\",\n                \"Add into BOM\": \"yes\",\n                \"Convert to PCB\": \"yes\",\n                \"Designator\": \"C1\",\n                \"Device\": \"78b8931f80cf987f\",\n                \"Footprint\": \"5b0665816f1495b7\",\n                \"PCB Layer\": \"Default\",\n                \"Symbol\": \"e11d028fc7200551\",\n                \"Supplier Footprint\": \"0603\",\n                \"3D Model\": \"ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87\",\n                \"3D Model Title\": \"C0603_L1.6-W0.8-H0.8\",\n                \"3D Model Transform\": \"62.992,31.496,0,0,0,0,0,0,0\",\n                \"Value\": \"100nF\",\n                \"Name\": \"={Value}\",\n                \"Description\": \"\",\n                \"Sim Model\": \"\",\n                \"Sim Model Title\": \"\",\n                \"Sim Model Path\": \"\",\n                \"NGSpice Model\": \"\",\n                \"NGSpice Model Title\": \"\",\n                \"NGspice Model Path\": \"\",\n                \"Reuse Block\": \"\",\n                \"Group ID\": \"\",\n                \"Channel ID\": \"$1I3\",\n                \"DeviceName\": \"CAP_0603\",\n                \"FootprintName\": \"C0603\"\n            },\n            \"altLibs\": {\n                \"devices\": [],\n                \"footprints\": []\n            },\n            \"pinInfoMap\": {\n                \"1\": {\n                    \"name\": \"1\",\n                    \"number\": \"1\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"1\"\n                    }\n                },\n                \"2\": {\n                    \"name\": \"2\",\n                    \"number\": \"2\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"2\"\n                    }\n                }\n            }\n        },\n        \"gge3\": {\n            \"props\": {\n                \"Unique ID\": \"gge3\",\n                \"Add into BOM\": \"yes\",\n                \"Convert to PCB\": \"yes\",\n                \"Designator\": \"USB1\",\n                \"Device\": \"697dfc9124720295\",\n                \"Footprint\": \"55d3cdae047f4730\",\n                \"PCB Layer\": \"Default\",\n                \"Symbol\": \"5430856cf6f20f52\",\n                \"3D Model\": \"4933c3c2baea4358bc2662474c697096|0819f05c4eef4c71ace90d822a990e87\",\n                \"3D Model Title\": \"MINI-USB-SMD_MICRO-4P-DIP\",\n                \"3D Model Transform\": \"295.275,240.157,0,180,0,0,0,-34.253,-39.37\",\n                \"Supplier Footprint\": \"SMD\",\n                \"Name\": \"\",\n                \"Description\": \"\",\n                \"Reuse Block\": \"\",\n                \"Group ID\": \"\",\n                \"Channel ID\": \"$1I4\",\n                \"DeviceName\": \"USB_Micro-B\",\n                \"FootprintName\": \"USB_Micro\"\n            },\n            \"altLibs\": {\n                \"devices\": [],\n                \"footprints\": []\n            },\n            \"pinInfoMap\": {\n                \"1\": {\n                    \"name\": \"VCC\",\n                    \"number\": \"1\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"1\"\n                    }\n                },\n                \"2\": {\n                    \"name\": \"D-\",\n                    \"number\": \"2\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"2\"\n                    }\n                },\n                \"3\": {\n                    \"name\": \"D+\",\n                    \"number\": \"3\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"3\"\n                    }\n                },\n                \"4\": {\n                    \"name\": \"ID\",\n                    \"number\": \"4\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"4\"\n                    }\n                },\n                \"5\": {\n                    \"name\": \"GND\",\n                    \"number\": \"5\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"5\"\n                    }\n                },\n                \"6\": {\n                    \"name\": \"EH\",\n                    \"number\": \"6\",\n                    \"net\": \"\",\n                    \"pinClass\": \"\",\n                    \"pinDifferentialPairClass\": \"\",\n                    \"props\": {\n                        \"Pin Number\": \"6\"\n                    }\n                }\n            }\n        }\n    },\n    \"designRule\": {\n        \"trackPhysics\": {\n            \"copperThickness1oz\": {\n                \"name\": \"copperThickness1oz\",\n                \"isDefault\": true,\n                \"unit\": \"mm\",\n                \"strokeValue\": {\n                    \"common\": {\n                        \"min\": 0.127,\n                        \"max\": 2.54,\n                        \"default\": 0.254\n                    }\n                }\n            },\n            \"copperThickness2oz\": {\n                \"name\": \"copperThickness2oz\",\n                \"isDefault\": false,\n                \"unit\": \"mm\",\n                \"strokeValue\": {\n                    \"common\": {\n                        \"min\": 0.203,\n                        \"max\": 2.54,\n                        \"default\": 0.254\n                    }\n                }\n            }\n        },\n        \"netRule\": {}\n    },\n    \"differentialPair\": {},\n    \"netClass\": {},\n    \"equalLengthNetGroup\": {},\n    \"differentialPairGroups\": {}\n}",
+ "bomCsv": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t100nF\tC1\tC0603\t100nF\t\t\t\t\n2\t1\t10K\tR1\tR0603\t10K\t\t\t\t\n3\t1\tUSB_Micro-B\tUSB1\tUSB_Micro\t\t\t\t\t\n",
+ "schDrc": false,
+ "pcbDrc": [],
+ "geometry": {
+  "pads": [
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "2",
+    "x": 222,
+    "y": -586.2,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     31.5,
+     35.4,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "8f28a5d71db7fa5be14"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "1",
+    "x": 166.9,
+    "y": -586.2,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     31.5,
+     35.4,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "8f28a5d71db7fa5be15"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "2",
+    "x": 87.2,
+    "y": -504.6,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     31.8,
+     34,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "9f1770348b816283e7"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "1",
+    "x": 27.9,
+    "y": -504.6,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     31.8,
+     34,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "9f1770348b816283e8"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "1",
+    "x": 383.2,
+    "y": -250.1,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     15.7,
+     55.1,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e1"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "2",
+    "x": 408.8,
+    "y": -250.1,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     15.7,
+     55.1,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e2"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "3",
+    "x": 434.4,
+    "y": -250.1,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     15.7,
+     55.1,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e3"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "4",
+    "x": 460,
+    "y": -250.1,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     15.7,
+     55.1,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e4"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 1,
+    "padNumber": "5",
+    "x": 485.6,
+    "y": -250.1,
+    "rotation": 0,
+    "pad": [
+     "RECT",
+     15.7,
+     55.1,
+     0
+    ],
+    "net": "",
+    "hole": null,
+    "holeOffsetX": 0,
+    "holeOffsetY": 0,
+    "holeRotation": 0,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": -3937,
+     "bottomPasteMask": -3937
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e5"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 12,
+    "padNumber": "6",
+    "x": 575.2,
+    "y": -230.4,
+    "rotation": 0,
+    "pad": [
+     "OVAL",
+     39.4,
+     66.9
+    ],
+    "net": "",
+    "hole": [
+     "SLOT",
+     23.622,
+     51.182
+    ],
+    "holeOffsetX": -0.002,
+    "holeOffsetY": 0.003,
+    "holeRotation": 90,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e6"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 12,
+    "padNumber": "6",
+    "x": 293.7,
+    "y": -230.4,
+    "rotation": 0,
+    "pad": [
+     "OVAL",
+     39.4,
+     66.9
+    ],
+    "net": "",
+    "hole": [
+     "SLOT",
+     23.622,
+     51.182
+    ],
+    "holeOffsetX": 0.002,
+    "holeOffsetY": 0.003,
+    "holeRotation": 90,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e7"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 12,
+    "padNumber": "6",
+    "x": 293.7,
+    "y": -366.2,
+    "rotation": 0,
+    "pad": [
+     "OVAL",
+     39.4,
+     66.9
+    ],
+    "net": "",
+    "hole": [
+     "SLOT",
+     23.622,
+     51.182
+    ],
+    "holeOffsetX": 0.002,
+    "holeOffsetY": -0.004,
+    "holeRotation": 90,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e8"
+   },
+   {
+    "async": true,
+    "primitiveType": "Pad",
+    "layer": 12,
+    "padNumber": "6",
+    "x": 575.2,
+    "y": -366.2,
+    "rotation": 0,
+    "pad": [
+     "OVAL",
+     39.4,
+     66.9
+    ],
+    "net": "",
+    "hole": [
+     "SLOT",
+     23.622,
+     51.182
+    ],
+    "holeOffsetX": -0.002,
+    "holeOffsetY": -0.004,
+    "holeRotation": 90,
+    "metallization": true,
+    "padType": 0,
+    "specialPad": [],
+    "solderMaskAndPasteMaskExpansion": {
+     "topSolderMask": 2,
+     "bottomSolderMask": 2,
+     "topPasteMask": 0,
+     "bottomPasteMask": 0
+    },
+    "heatWelding": null,
+    "primitiveLock": false,
+    "primitiveId": "a0f52d41ec2487b7e9"
+   }
+  ],
+  "lines": [],
+  "strings": [
+   {
+    "async": true,
+    "primitiveType": "String",
+    "layer": 3,
+    "x": 87,
+    "y": -504,
+    "text": "TESTSILK",
+    "fontFamily": "default",
+    "fontSize": 40,
+    "lineWidth": 6,
+    "alignMode": 3,
+    "rotation": 0,
+    "reverse": false,
+    "expansion": 0,
+    "mirror": false,
+    "primitiveLock": false,
+    "primitiveId": "09e9048011120b9a"
+   }
+  ],
+  "polylines": [],
+  "vias": []
+ }
+}

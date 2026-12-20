@@ -1,0 +1,16 @@
+{
+ "required_rules": [
+  "SILK001",
+  "BOM004"
+ ],
+ "forbidden_rules": [
+  "BOM000",
+  "BOM001",
+  "BOM002",
+  "BOM003",
+  "PKG002",
+  "SILK002"
+ ],
+ "expect_min_block": 0,
+ "min_score": 60
+}
