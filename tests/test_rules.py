@@ -112,3 +112,32 @@ def test_html_report_render():
     assert proc.returncode == 1, proc.stderr
     text = out.read_text(encoding="utf-8")
     assert "<!DOCTYPE html>" in text and "BOM002" in text and "不建议转板" in text
+
+
+def test_diff_resolve_and_new():
+    import tempfile as _tf
+    root = Path(_tf.mkdtemp())
+    a = root / "before"; b = root / "after"
+    meta = json.dumps({"schematics": [{"name": "S1"}]})
+    for d in (a, b):
+        d.mkdir()
+        (d / "meta.json").write_text(meta, encoding="utf-8")
+        (d / "drc.json").write_text("[]", encoding="utf-8")
+    (a / "bom.json").write_text(json.dumps([
+        {"designator": "R1", "footprint": "0402", "manufacturer_part": "x"},
+        {"designator": "R1", "footprint": "0402", "manufacturer_part": "y"},
+    ]), encoding="utf-8")
+    (b / "bom.json").write_text(json.dumps([
+        {"designator": "R1", "footprint": "0402", "manufacturer_part": "x"},
+        {"designator": "R2", "footprint": "0402", "manufacturer_part": "y"},
+        {"designator": "C9", "footprint": "", "manufacturer_part": "z"},
+    ]), encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-m", "agent.main", "--compare", str(a), str(b),
+         "--diff-out", str(root / "diff.md")],
+        cwd=ROOT / "src", capture_output=True, text=True,
+    )
+    text = (root / "diff.md").read_text(encoding="utf-8")
+    assert "已修复" in text and "BOM002" in text
+    assert "仍存在" not in text or "BOM003" in text  # 新引入的空封装应被标记
+    assert proc.returncode == 1  # after 仍有阻断

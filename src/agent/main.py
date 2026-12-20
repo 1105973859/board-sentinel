@@ -48,13 +48,32 @@ def review(dump_dir: Path, project: str) -> ReviewResult:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="board-sentinel")
-    ap.add_argument("--dump-dir", required=True, type=Path)
+    ap.add_argument("--dump-dir", type=Path, default=None)
     ap.add_argument("--from-dump", type=Path, default=None,
                     help="dump.js 原始输出 JSON（先把其中的 BOM/DRC 落到 --dump-dir）")
     ap.add_argument("--project", default="")
     ap.add_argument("--out", type=Path, default=None, help="报告输出路径（默认 stdout）")
     ap.add_argument("--no-llm", action="store_true", help="跳过模型解读（离线/无 key）")
+    ap.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"),
+                    help="复检对比：两个 dump 目录（修复前/修复后）")
+    ap.add_argument("--diff-out", type=Path, default=None, help="对比报告输出路径")
     args = ap.parse_args(argv)
+
+    if not args.compare and not args.dump_dir:
+        ap.error("--dump-dir 必填（除非使用 --compare）")
+
+    if args.compare:
+        before = review(args.compare[0], args.compare[0].name)
+        after = review(args.compare[1], args.compare[1].name)
+        from .diff import compare as diff_compare, render_diff_markdown
+        md = render_diff_markdown(diff_compare(before, after),
+                                  name_before=args.compare[0].name, name_after=args.compare[1].name)
+        if args.diff_out:
+            args.diff_out.write_text(md, encoding="utf-8")
+            print(f"对比报告已写入 {args.diff_out}")
+        else:
+            print(md)
+        return 0 if (after.count(Severity.BLOCK) == 0) else 1
 
     if args.from_dump:
         raw = json.loads(args.from_dump.read_text(encoding="utf-8"))
@@ -65,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
             args.project = ((value.get("project") or {}).get("friendlyName")
                             or (value.get("project") or {}).get("name") or "")
 
-    if not args.dump_dir.is_dir():
+    if not args.dump_dir or not args.dump_dir.is_dir():
         print(f"dump 目录不存在: {args.dump_dir}", file=sys.stderr)
         return 2
 
