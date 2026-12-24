@@ -28,8 +28,9 @@ def render_markdown(result: ReviewResult, explanations: dict[str, str] | None = 
         lines.append(f"- 规则：`{f.rule_id}`" + (f"　位置：`{f.location}`" if f.location else ""))
         if f.detail:
             lines.append(f"- 说明：{f.detail}")
-        if explanations.get(f.rule_id):
-            lines.append(f"- 解读：{explanations[f.rule_id]}")
+        expl = explanations.get(f"{f.rule_id}|{f.location}") or explanations.get(f.rule_id)
+        if expl:
+            lines.append(f"- 解读：{expl}")
         if f.suggestion:
             lines.append(f"- 修复：{f.suggestion}")
         lines.append("")
@@ -83,7 +84,7 @@ def render_html(result: ReviewResult, explanations: dict[str, str] | None = None
             f"<div class='meta'>规则 {esc(f.rule_id)}"
             + (f"　位置 {esc(f.location)}" if f.location else "") + "</div>"
             + (f"<div class='meta'>{esc(f.detail)}</div>" if f.detail else "")
-            + (f"<div class='explain'>🤖 {esc(explanations[f.rule_id])}</div>" if explanations.get(f.rule_id) else "")
+            + (f"<div class='explain'>🤖 {esc(explanations.get(f'{f.rule_id}|{f.location}') or explanations.get(f.rule_id))}</div>" if (explanations.get(f'{f.rule_id}|{f.location}') or explanations.get(f.rule_id)) else "")
             + (f"<div class='meta'>修复：{esc(f.suggestion)}</div>" if f.suggestion else "")
             + "</div>")
     parts.append("<footer>板前哨 Board Sentinel · 嘉立创EDA转板前AI设计审查</footer></body></html>")

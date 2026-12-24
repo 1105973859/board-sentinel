@@ -21,8 +21,9 @@ DEFAULT_MODEL = "Qwen/Qwen3.8-Flash-Next"
 
 _SYSTEM = (
     "你是资深硬件工程师，专精 PCB 转板（打样）前的设计审查。"
-    "用户会给出一批审查发现，请逐条给出：一句人话解释（为什么这是问题）+ 一句可执行的修复动作。"
-    "只输出 JSON 数组，元素形如 {\"rule_id\": \"BOM002\", \"explain\": \"...\", \"fix\": \"...\"}，不要多余文字。"
+    "用户会给出一批审查发现，每条带唯一 key。请逐条给出：一句针对性的人话解释（为什么这是问题，"
+    "要结合该条的定位/位号，不要复述规则文案）+ 一句可执行的修复动作。"
+    "只输出 JSON 数组，元素形如 {\"key\": \"BOM002|R1\", \"rule_id\": \"BOM002\", \"explain\": \"...\", \"fix\": \"...\"}，不要多余文字。"
 )
 
 
@@ -70,8 +71,10 @@ def _extract_content(resp: dict) -> str:
 def chat(cfg: LlmConfig, findings: Iterable[Finding],
          transport: Callable[[LlmConfig, dict], dict] | None = None) -> dict[str, dict]:
     """批量解读 findings，返回 {rule_id: {explain, fix}}。失败抛异常由上层降级。"""
+    findings = list(findings)
     items = [
-        {"rule_id": f.rule_id, "severity": f.severity.value, "title": f.title,
+        {"key": f"{f.rule_id}|{f.location}", "rule_id": f.rule_id,
+         "severity": f.severity.value, "title": f.title,
          "location": f.location, "detail": f.detail}
         for f in findings
     ]
@@ -101,9 +104,10 @@ def chat(cfg: LlmConfig, findings: Iterable[Finding],
     out: dict[str, dict] = {}
     for item in data if isinstance(data, list) else []:
         rid = str(item.get("rule_id") or "")
-        if rid:
-            out[rid] = {"explain": str(item.get("explain") or ""),
-                        "fix": str(item.get("fix") or "")}
+        key = str(item.get("key") or rid)
+        if rid or key:
+            out[key or rid] = {"explain": str(item.get("explain") or ""),
+                               "fix": str(item.get("fix") or "")}
     return out
 
 
