@@ -108,7 +108,7 @@ def check_geometry(pads: list[dict], silks: list[dict], outline: list[dict] | No
         box = _bbox_of(silk)
         if box is None:
             continue
-        label = f"{silk.get('type', 'silk')}"
+        label = str(silk.get("text") or silk.get("type") or "silk")
         for r, pad in rects:
             if _rects_overlap(box, r, gap=gap):
                 findings.append(Finding(

@@ -13,7 +13,12 @@ def render_markdown(result: ReviewResult, explanations: dict[str, str] | None = 
     lines: list[str] = []
     lines.append(f"# 转板风险报告 · {r.project or '未命名工程'}")
     lines.append("")
-    verdict = "✅ 可以转板" if r.count(Severity.BLOCK) == 0 else "🛑 不建议转板"
+    if r.count(Severity.BLOCK) > 0:
+        verdict = "🛑 不建议转板"
+    elif r.count(Severity.WARN) > 0:
+        verdict = f"⚠️ 可转板，但建议先修 {r.count(Severity.WARN)} 项"
+    else:
+        verdict = "✅ 可以直接转板"
     lines.append(f"**结论：{verdict}**　｜　评分：**{r.score()}/100**　｜　"
                  f"阻断 {r.count(Severity.BLOCK)} · 警告 {r.count(Severity.WARN)} · 提示 {r.count(Severity.INFO)}")
     lines.append("")
@@ -62,8 +67,13 @@ def render_html(result: ReviewResult, explanations: dict[str, str] | None = None
     explanations = explanations or {}
     r = result
     blocks = r.count(Severity.BLOCK)
-    verdict = "✅ 可以转板" if blocks == 0 else "🛑 不建议转板"
-    vcolor = "#188038" if blocks == 0 else "#d93025"
+    warns = r.count(Severity.WARN)
+    if blocks > 0:
+        verdict, vcolor = "🛑 不建议转板", "#d93025"
+    elif warns > 0:
+        verdict, vcolor = f"⚠️ 可转板，但建议先修 {warns} 项", "#e37400"
+    else:
+        verdict, vcolor = "✅ 可以直接转板", "#188038"
     esc = lambda s: (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
     parts = [
         "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>",
