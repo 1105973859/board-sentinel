@@ -1,3 +1,5 @@
+> ⚠️ 本文件为 v1 草稿；最新可执行版本见 [demo-shooting-script-detailed.md](demo-shooting-script-detailed.md)（v2 双击版）
+
 # 录屏分镜稿（约 8-10 分钟录完，剪成 3 分钟成片）
 
 > 目标：一次开机、一次录屏，全程真实操作。

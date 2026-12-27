@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--project", default="")
     ap.add_argument("--out", type=Path, default=None, help="报告输出路径（默认 stdout）")
     ap.add_argument("--no-llm", action="store_true", help="跳过模型解读（离线/无 key）")
+    ap.add_argument("--ascii", action="store_true", help="英文输出（避免控制台编码问题）")
     ap.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"),
                     help="复检对比：两个 dump 目录（修复前/修复后）")
     ap.add_argument("--diff-out", type=Path, default=None, help="对比报告输出路径")
@@ -79,7 +80,10 @@ def main(argv: list[str] | None = None) -> int:
         raw = json.loads(args.from_dump.read_text(encoding="utf-8"))
         value = raw.get("value", raw)
         stats = ingest_dump(value, args.dump_dir)
-        print(f"已入库: BOM {stats['bom_rows']} 行, DRC {stats['drc_items']} 项 → {args.dump_dir}")
+        if args.ascii:
+            print(f"ingested: BOM {stats['bom_rows']} rows, DRC {stats['drc_items']} items -> {args.dump_dir}")
+        else:
+            print(f"已入库: BOM {stats['bom_rows']} 行, DRC {stats['drc_items']} 项 → {args.dump_dir}")
         if not args.project:
             args.project = ((value.get("project") or {}).get("friendlyName")
                             or (value.get("project") or {}).get("name") or "")
@@ -95,8 +99,11 @@ def main(argv: list[str] | None = None) -> int:
             args.out.write_text(render_html(result, explanations), encoding="utf-8")
         else:
             args.out.write_text(render_markdown(result, explanations), encoding="utf-8")
-        print(f"报告已写入 {args.out}（评分 {result.score()}，阻断 {result.count(Severity.BLOCK)}，"
-              f"模型解读 {len(explanations)} 条）")
+        if args.ascii:
+            print(f"report: {args.out} | score {result.score()} | blocks {result.count(Severity.BLOCK)} | ai {len(explanations)}")
+        else:
+            print(f"报告已写入 {args.out}（评分 {result.score()}，阻断 {result.count(Severity.BLOCK)}，"
+                  f"模型解读 {len(explanations)} 条）")
     else:
         print(render_markdown(result, explanations))
     return 0 if result.count(Severity.BLOCK) == 0 else 1
