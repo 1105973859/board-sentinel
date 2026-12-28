@@ -1,5 +1,8 @@
 # 板前哨（Board Sentinel）
 
+> 参赛作品 · **#嘉立创EDA AI生态热身赛** · AI Agent 赛道
+> 演示视频：https://www.bilibili.com/video/BV1Zm2FzAEU8/
+
 > 嘉立创 EDA「AI 驱动硬件开发工具生态」热身赛 · AI Agent 赛道参赛作品
 > **一句话**：转板前的最后一道防线——自动审查 BOM / 封装 / 丝印 / DRC，输出修复清单与转板风险报告。
 
